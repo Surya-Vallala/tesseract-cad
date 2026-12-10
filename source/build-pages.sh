@@ -16,7 +16,7 @@ cat <<'HEAD'
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -34,6 +34,7 @@ cp out/cad-worker.js out/libredwg-web.wasm site/
 cp readme-pages.md site/README.md
 cp manifest.webmanifest 404.html site/
 cp brand/logo-ink-dark.png brand/logo-ink-light.png site/
+cp brand/tc/tc-mark.webp site/  # TC logo kit: the 3D mark on the home screen
 mkdir -p site/fonts && cp fonts/*.woff2 fonts/fonts.css fonts/LICENSE-* site/fonts/
 # Android app: version.json (read by Check for updates) and the latest APK from releases/
 rm -rf site/android && mkdir -p site/android
@@ -47,5 +48,6 @@ mkdir -p site/source/src
 cp src/* site/source/src/
 rm -rf site/source/android site/source/android-ci; cp -r android android-ci site/source/ # the Android shell (the signing key lives elsewhere and is never published)
 cp app-version.json make-version-json.py make-android-page.py sign-apk.py build-android.sh publish-android.sh site/source/
+mkdir -p site/source/brand/tc && cp brand/tc/* site/source/brand/tc/
 cp brand/make-brand-icons.py build-worker.sh pages-extra.js manifest.webmanifest 404.html worker-src.js dxf-parser.js patchmem.mjs build.sh build-pages.sh sw-template.js make-icons.py aci.txt package.json package-lock.json site/source/
 echo "built site v$VER"; ls -la site

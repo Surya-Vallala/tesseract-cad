@@ -9,6 +9,7 @@ OUT=/home/claude/apk-ci
 VNAME=$(python3 -c "import json;print(json.load(open('app-version.json'))['name'])")
 VCODE=$(python3 -c "import json;print(json.load(open('app-version.json'))['code'])")
 rm -rf $OUT/android $OUT/assets && mkdir -p $OUT/assets/www/fonts
+python3 brand/make-brand-icons.py "$(mktemp -d)" android >/dev/null  # launcher layers (3D TC; flat themed layer) into android/res
 cp -r android $OUT/android
 W=$OUT/assets/www
 {
@@ -28,6 +29,7 @@ echo '</body>'; echo '</html>'
 } > $W/index.html
 cp out/cad-worker.js out/libredwg-web.wasm $W/
 cp brand/logo-ink-dark.png brand/logo-ink-light.png $W/
+cp brand/tc/tc-mark.webp $W/
 cp fonts/*.woff2 fonts/fonts.css fonts/LICENSE-* $W/fonts/
 printf '%s\n%s\n' "$VNAME" "$VCODE" > $OUT/version.txt
 echo "prepared Android build $VNAME ($VCODE) in $OUT"; du -sh $OUT/assets

@@ -1,18 +1,16 @@
 {
-  "name": "20.1",
-  "code": 2001,
-  "date": "2026-10-30",
+  "name": "20.2",
+  "code": 2002,
+  "date": "2026-12-10",
   "notes": [
-    "Survey drawings: 3D polylines such as plot boundaries now show",
-    "Drawings at map (UTM) coordinates no longer lose lines when zoomed in",
-    "Dimensions pasted into another drawing keep their own values"
+    "New TC logo: 3D app icon, 3D logo on the home screen, flat mark in the top bar"
   ],
   "web": {
-    "build": "202610300429"
+    "build": "202612100957"
   },
   "apk": {
-    "url": "https://surya-vallala.github.io/tesseract-cad/android/TesseractCAD-20.1.apk",
-    "size": 2572983,
-    "sha256": "f259b64d8361147b6f7b398a3256e75a18ffc6369c875e7f791fcecaf8fbd2d5"
+    "url": "https://surya-vallala.github.io/tesseract-cad/android/TesseractCAD-20.2.apk",
+    "size": 2793955,
+    "sha256": "9c7cbbe0fa1fcd03b17997b49a8b006e1dad1493468bf1919ff3a9145a02d706"
   }
 }

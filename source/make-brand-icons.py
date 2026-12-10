@@ -1,29 +1,46 @@
-# Tesseract CAD Tools mark: the logo's red half-T bracket + a square bracket "C" (TC), on the Studio Dark background.
-# One set of proportions (fractions of the drawable width w) drives the PNG icons and the SVG used in the app bar.
+# Tesseract CAD Tools icons (logo kit, Dec 2026).
+#   App icon (phone home screen / app list): the 3D red-lacquer TC, close-up (brand/tc/tc-icon-3d-layer.png).
+#   Small or one-colour places: the flat TC plan mark from TC_App.svg (red #f12032): browser tab (favicon.ico from
+#   the kit), the app's top bar (mark.svg.txt -> part1.html) and Android's themed (monochrome) icon layer.
+#   python3 brand/make-brand-icons.py site            -> web icons into site/
+#   python3 brand/make-brand-icons.py site android    -> also android/res/mipmap-*/ic_launcher_{fg,mono}.png
 from PIL import Image, ImageDraw
-import os, sys
-A, GAP, C, H, T = 0.42, 0.17, 0.38, 0.46, 0.085   # T-bar width, centre gap, C width, height, stroke
-RED, BG = (255, 0, 0), (12, 12, 13)
-def strokes(x0, y0, w):
-    # returns rectangles (x0,y0,x1,y1) for the mark inside a w-wide box starting at x0, vertically centred at y0
-    t = T * w; tw = A * w; g = GAP * w; cw = C * w; h = H * w
-    total = tw + g + cw; ox = x0 + (w - total) / 2; top = y0 - h / 2; bot = y0 + h / 2
-    tvx = ox + tw                      # T: bar from ox to tvx, vertical at tvx going down
-    cvx = tvx + g                      # C: vertical at cvx, bars to the right
-    return [(ox, top - t / 2, tvx + t / 2, top + t / 2), (tvx - t / 2, top - t / 2, tvx + t / 2, bot + t / 2),  # T stem ends level with the C's bottom edge
-            (cvx - t / 2, top - t / 2, cvx + cw, top + t / 2), (cvx - t / 2, top - t / 2, cvx + t / 2, bot + t / 2), (cvx - t / 2, bot - t / 2, cvx + cw, bot + t / 2)]
-def icon(size, pad_frac, path):
-    S = size * 4; im = Image.new('RGB', (S, S), BG); d = ImageDraw.Draw(im)
-    p = S * pad_frac; w = S - 2 * p
-    for r in strokes(p, S / 2, w): d.rectangle(r, fill=RED)
-    im.resize((size, size), Image.LANCZOS).save(path)
-def svg_paths(box=28, margin=2.5):
-    w = box - 2 * margin; t = T * w; tw = A * w; g = GAP * w; cw = C * w; h = H * w
-    total = tw + g + cw; ox = margin + (w - total) / 2; top = box / 2 - h / 2; bot = box / 2 + h / 2; tvx = ox + tw; cvx = tvx + g
-    f = lambda v: f'{v:.2f}'
-    return f'<path d="M{f(ox)} {f(top)}H{f(tvx)}V{f(bot)}"/><path d="M{f(cvx + cw)} {f(top)}H{f(cvx)}V{f(bot)}H{f(cvx + cw)}"/>', t
+import os, sys, shutil
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LAYER = Image.open(os.path.join(HERE, 'tc', 'tc-icon-3d-layer.png')).convert('RGB')  # one 108 dp adaptive layer
+T_POLY = [(20.5, 56.5), (93.5, 56.5), (93.5, 135.5), (80.5, 135.5), (80.5, 69.5), (20.5, 69.5)]
+C_POLY = [(101.5, 56.5), (171.5, 56.5), (171.5, 69.5), (114.5, 69.5), (114.5, 122.5), (171.5, 122.5), (171.5, 135.5), (101.5, 135.5)]
+
+def cut3d(size, frac):
+    """The middle `frac` of the 3D layer (2/3 = what a launcher shows), as a size x size icon."""
+    L = LAYER.size[0]; s = L * frac; o = (L - s) / 2
+    return LAYER.crop((round(o), round(o), round(o + s), round(o + s))).resize((size, size), Image.LANCZOS)
+
+def flat(size, scale, bg, fg, mode='RGB'):
+    S = size * 4; im = Image.new(mode, (S, S), bg); d = ImageDraw.Draw(im)
+    k = S / 192 * scale; o = S / 2 - 96 * k
+    for poly in (T_POLY, C_POLY):
+        d.polygon([(o + x * k, o + y * k) for x, y in poly], fill=fg)
+    return im.resize((size, size), Image.LANCZOS)
+
+def svg_mark(box=28, width=23):
+    vb = 151 * box / width; o = 96 - vb / 2
+    pts = lambda p: ' '.join(f'{x:g},{y:g}' for x, y in p)
+    return f'<svg viewBox="{o:.2f} {o:.2f} {vb:.2f} {vb:.2f}"><polygon points="{pts(T_POLY)}"/><polygon points="{pts(C_POLY)}"/></svg>'
+
 out = sys.argv[1] if len(sys.argv) > 1 else 'site'
-icon(192, 0.15, f'{out}/icon-192.png'); icon(512, 0.15, f'{out}/icon-512.png'); icon(512, 0.26, f'{out}/icon-maskable-512.png'); icon(180, 0.15, f'{out}/apple-touch-icon.png')
-paths, sw = svg_paths()
-open('brand/mark.svg.txt', 'w').write(paths + '\n' + f'{sw:.2f}')
-print(paths, sw)
+cut3d(192, 2 / 3).save(f'{out}/icon-192.png')
+cut3d(512, 2 / 3).save(f'{out}/icon-512.png')
+cut3d(512, 2 / 3 * 1.25).save(f'{out}/icon-maskable-512.png')   # the visible design sits inside the 80 % safe circle
+cut3d(180, 2 / 3).save(f'{out}/apple-touch-icon.png')
+shutil.copy(os.path.join(HERE, 'tc', 'favicon.ico'), f'{out}/favicon.ico')   # flat, 16/32/48 from the kit
+
+if len(sys.argv) > 2:  # Android adaptive icon: 3D foreground (full bleed) on #131213; flat mark for themed icons
+    res = os.path.join(sys.argv[2], 'res')
+    for dpi, px in (('mdpi', 108), ('hdpi', 162), ('xhdpi', 216), ('xxhdpi', 324), ('xxxhdpi', 432)):
+        d = os.path.join(res, f'mipmap-{dpi}')
+        cut3d(px, 1).save(os.path.join(d, 'ic_launcher_fg.png'))
+        flat(px, 0.64, (0, 0, 0, 0), (255, 255, 255, 255), 'RGBA').save(os.path.join(d, 'ic_launcher_mono.png'))
+
+open(os.path.join(HERE, 'mark.svg.txt'), 'w').write(svg_mark() + '\n')

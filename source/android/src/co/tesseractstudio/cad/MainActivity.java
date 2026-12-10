@@ -171,6 +171,8 @@ public class MainActivity extends Activity {
         if (n.endsWith(".json")) return "application/json";
         if (n.endsWith(".wasm")) return "application/wasm";
         if (n.endsWith(".png")) return "image/png";
+        if (n.endsWith(".webp")) return "image/webp";
+        if (n.endsWith(".ico")) return "image/x-icon";
         if (n.endsWith(".svg")) return "image/svg+xml";
         if (n.endsWith(".woff2")) return "font/woff2";
         if (n.endsWith(".webmanifest")) return "application/manifest+json";
