@@ -6,6 +6,6 @@
         <item name="android:colorAccent">#FFFF2A2A</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowSplashScreenBackground">@color/icon_bg</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_bg</item>
     </style>
 </resources>

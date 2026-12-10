@@ -4,6 +4,15 @@ set -x
 mkdir -p out
 adb install -r out/test.apk > out/install.txt 2>&1
 adb logcat -c
+# The launcher icon in the app list, and Android's own launch screen (shows the app icon), as pictures
+SIZE=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); W=${SIZE%x*}; H=${SIZE#*x}
+adb shell input keyevent KEYCODE_HOME; sleep 3
+adb shell input swipe $((W/2)) $((H*85/100)) $((W/2)) $((H*20/100)) 400; sleep 3
+adb exec-out screencap -p > out/shot-launcher.png
+adb shell input keyevent KEYCODE_HOME; sleep 2
+adb shell am start -n co.tesseractstudio.cad/.MainActivity; sleep 0.35
+adb exec-out screencap -p > out/shot-launch-screen.png
+sleep 4; adb shell am force-stop co.tesseractstudio.cad; sleep 1
 adb shell am start -W -n co.tesseractstudio.cad/.MainActivity
 sleep 12
 PID=$(adb shell pidof co.tesseractstudio.cad | tr -d '\r')
