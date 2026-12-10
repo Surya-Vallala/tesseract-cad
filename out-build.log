@@ -1,0 +1,20 @@
+Note: android/src/co/tesseractstudio/cad/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/36.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/36.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+total 8216
+drwxr-xr-x  2 runner runner    4096 Dec 10 09:57 .
+drwxr-xr-x 10 runner runner    4096 Dec 10 09:57 ..
+-rw-r--r--  1 runner runner    1250 Dec 10 09:57 build-report.txt
+-rw-r--r--  1 runner runner    3242 Dec 10 09:57 release-contents.txt
+-rw-r--r--  1 runner runner 2791350 Dec 10 09:57 release-unsigned.apk
+-rw-r--r--  1 runner runner 2800344 Dec 10 09:57 test-update.apk
+-rw-r--r--  1 runner runner 2800344 Dec 10 09:57 test.apk

@@ -1,0 +1,36 @@
+Archive:  out/release-unsigned.apk
+ Length   Method    Size  Cmpr    Date    Time   CRC-32   Name
+--------  ------  ------- ---- ---------- ----- --------  ----
+    7140  Defl:N     1754  75% 1980-01-01 00:00 9bf9bd29  AndroidManifest.xml
+    7819  Stored     7819   0% 1980-01-01 00:00 9b9ec36b  res/mipmap-mdpi-v4/ic_launcher_fg.png
+     463  Stored      463   0% 1980-01-01 00:00 863a08f4  res/mipmap-mdpi-v4/ic_launcher_mono.png
+   15556  Stored    15556   0% 1980-01-01 00:00 ab6710b6  res/mipmap-hdpi-v4/ic_launcher_fg.png
+     627  Stored      627   0% 1980-01-01 00:00 12ec14d8  res/mipmap-hdpi-v4/ic_launcher_mono.png
+   26855  Stored    26855   0% 1980-01-01 00:00 c4120117  res/mipmap-xhdpi-v4/ic_launcher_fg.png
+     697  Stored      697   0% 1980-01-01 00:00 ee123ef6  res/mipmap-xhdpi-v4/ic_launcher_mono.png
+   55608  Stored    55608   0% 1980-01-01 00:00 fb582137  res/mipmap-xxhdpi-v4/ic_launcher_fg.png
+     919  Stored      919   0% 1980-01-01 00:00 a3a89455  res/mipmap-xxhdpi-v4/ic_launcher_mono.png
+   92797  Stored    92797   0% 1980-01-01 00:00 8a5e0405  res/mipmap-xxxhdpi-v4/ic_launcher_fg.png
+    1207  Stored     1207   0% 1980-01-01 00:00 c548ba3b  res/mipmap-xxxhdpi-v4/ic_launcher_mono.png
+     548  Defl:N      241  56% 1980-01-01 00:00 8049415a  res/mipmap-anydpi-v26/ic_launcher.xml
+    2380  Stored     2380   0% 1980-01-01 00:00 5429acb7  resources.arsc
+  217951  Defl:N    64821  70% 1980-01-01 00:00 7bd086fc  assets/www/cad-worker.js
+    4429  Defl:N     1950  56% 1980-01-01 00:00 ed1880ed  assets/www/fonts/LICENSE-IBM-Plex.txt
+    4497  Defl:N     1966  56% 1980-01-01 00:00 6303de66  assets/www/fonts/LICENSE-Jost.txt
+    1284  Defl:N      262  80% 1980-01-01 00:00 0532e370  assets/www/fonts/fonts.css
+   14708  Stored    14708   0% 1980-01-01 00:00 1b1ab9b7  assets/www/fonts/ibm-plex-mono-latin-400-normal.woff2
+   14888  Stored    14888   0% 1980-01-01 00:00 63f9851e  assets/www/fonts/ibm-plex-mono-latin-500-normal.woff2
+   22588  Stored    22588   0% 1980-01-01 00:00 43aa23f8  assets/www/fonts/ibm-plex-sans-latin-400-normal.woff2
+   24184  Stored    24184   0% 1980-01-01 00:00 2b450f78  assets/www/fonts/ibm-plex-sans-latin-500-normal.woff2
+   24252  Stored    24252   0% 1980-01-01 00:00 de885e77  assets/www/fonts/ibm-plex-sans-latin-600-normal.woff2
+    9404  Stored     9404   0% 1980-01-01 00:00 2d1dd67f  assets/www/fonts/jost-latin-400-normal.woff2
+   10476  Stored    10476   0% 1980-01-01 00:00 ee320356  assets/www/fonts/jost-latin-500-normal.woff2
+   10480  Stored    10480   0% 1980-01-01 00:00 b1310b9a  assets/www/fonts/jost-latin-600-normal.woff2
+  464608  Defl:N   133758  71% 1980-01-01 00:00 ca9bc3c1  assets/www/index.html
+ 9496803  Defl:N  2159252  77% 1980-01-01 00:00 5c2cdd36  assets/www/libredwg-web.wasm
+   21498  Stored    21498   0% 1980-01-01 00:00 af52f9e3  assets/www/logo-ink-dark.png
+   23995  Stored    23995   0% 1980-01-01 00:00 cc26cda7  assets/www/logo-ink-light.png
+   26136  Stored    26136   0% 1980-01-01 00:00 73414ad3  assets/www/tc-mark.webp
+   30860  Defl:N    15102  51% 2026-12-10 09:57 7620cf4f  classes.dex
+--------          -------  ---                            -------
+10635657          2786643  74%                            31 files
