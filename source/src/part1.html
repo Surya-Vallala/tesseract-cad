@@ -383,10 +383,15 @@ body.fs #tabs{display:none}
 <button id="btnUpd" type="button"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Check for updates</button>
 <!-- @SIDELOAD-END -->
 </div>
+        <button class="btn quiet" id="btnLic" type="button">Licences and source code</button>
       </div>
     </div>
     <div id="loading"><div class="box"><div class="stage" id="loadStage">Reading file</div><div class="bar"><i id="loadBar"></i></div><div class="hint">Large drawings can take a few seconds on a phone.</div></div></div>
     <div class="scrim" id="scrim"></div>
+    <section class="sheet" id="licPanel" aria-label="Licences and source code">
+      <header><h2>Licences and source code</h2><button class="btn quiet" data-close>Close</button></header>
+      <div class="body"><pre id="licText" style="white-space:pre-wrap;font:11.5px/1.45 'IBM Plex Mono',monospace;margin:0"></pre><button class="btn quiet" id="btnGpl" type="button" style="margin-top:12px">Show the full GPL-3.0 text</button></div>
+    </section>
     <section class="sheet" id="propsPanel" aria-label="Properties">
       <header><h2 id="propsTitle">Properties</h2><button class="btn quiet" data-close>Close</button></header>
       <div class="body" id="propsBody"></div>

@@ -59,3 +59,14 @@ The sideload build was deliberately left as published; the same gap exists there
 
 Nothing here is an argument to change the architecture. For reference only: replacing the DWG engine would be the only way to
 leave GPL; keeping it means every release is a GPL-3.0 distribution with source.
+
+## Status update, 2026-12-11 (second pass)
+
+| Item | Status |
+|---|---|
+| 1. No in-app link to licences | **Fixed.** Home screen has "Licences and source code": shows `licenses/NOTICES.txt` and a button for the full GPL-3.0 text (Play build ships both files; other builds show a short fallback with the source URL). **Not yet tried on a phone**: see `TC-PlayTest-2.apk`. |
+| 2. Corresponding source for the exact wasm (`_dirty`) | **Open, cannot be closed here.** Facts and checksums are recorded in `source/legal/WASM-PROVENANCE.md`, with three ways to finish it. |
+| 3. LibreDWG's own licence text and authors | **Fixed.** `COPYING` and `AUTHORS` from the official 0.13.3 tarball are in `source/legal/libredwg-0.13.3/` and ship as `licenses/LibreDWG-COPYING.txt` / `LibreDWG-AUTHORS.txt`. |
+| 4. "GPL-3.0" vs "or later" | **Checked.** LibreDWG 0.13.3 source headers say "version 3 … or (at your option) any later version"; notices updated. (libredwg-web's own package says "GPL-3.0"; its own headers were not read.) |
+| 5. Our memory patch | In the repo (`source/patchmem.mjs`) and named in the notices. |
+| 6. GPLv3 vs Google's Developer Distribution Agreement; Autodesk "DWG" wording | **Open, needs a licensing review.** |

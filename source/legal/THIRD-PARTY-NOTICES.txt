@@ -6,19 +6,22 @@ The full licence text is in LICENSE-GPL-3.0.txt next to this file.
 
 WHY GPL-3.0
 -----------
-The app reads DWG files with LibreDWG, which is licensed under the GNU GPL (upstream: version 3 or later), compiled to
+The app reads DWG files with LibreDWG, which is licensed under the GNU GPL (version 3 or later), compiled to
 WebAssembly. Because the app includes it, the whole app is distributed under the GPL-3.0.
 
 COMPONENTS
 ----------
 1. GNU LibreDWG (libredwg), the DWG reading engine. Build string inside the bundled engine: "LibreDWG 0.13.3.7825.246_0c9ab_dirty".
-   Licence: GNU GPL. Upstream source: https://git.savannah.gnu.org/cgit/libredwg.git
+   Licence: GNU General Public License, version 3 or later (stated in the source file headers of LibreDWG 0.13.3).
+   LibreDWG's own licence text and author list are in LibreDWG-COPYING.txt and LibreDWG-AUTHORS.txt next to this file.
+   Upstream source: https://git.savannah.gnu.org/cgit/libredwg.git and https://ftp.gnu.org/gnu/libredwg/
    Project page: https://www.gnu.org/software/libredwg/
 
 2. @mlightcad/libredwg-web 0.7.15, the WebAssembly build and JavaScript wrapper of LibreDWG
    (files libredwg-web.wasm and, bundled into it, cad-worker.js). Licence: GPL-3.0.
    Source: https://github.com/mlightcad/libredwg-web (npm: @mlightcad/libredwg-web 0.7.15)
    Changes made by Tesseract Studio: the WebAssembly initial memory is raised to 256 MB (source/patchmem.mjs).
+   How the engine file was obtained, with checksums: source/legal/WASM-PROVENANCE.md in the repository.
 
 3. Jost font (OFL 1.1) and IBM Plex Sans / IBM Plex Mono fonts (OFL 1.1), in the fonts folder, each with its licence
    (LICENSE-Jost.txt, LICENSE-IBM-Plex.txt).

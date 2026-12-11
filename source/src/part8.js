@@ -1202,6 +1202,17 @@ renderRecent(); resizeCanvas();
 // Start on the Home tab with nothing open; drawings open in their own tabs.
 setHome(true); renderTabs(); updateChrome();
 takeSharedFiles();
+// Licences and source code: shows the notices bundled with the app (Google Play and Android builds carry them as files);
+// where the files are not packaged (other builds) it shows the short version below.
+const LIC_FALLBACK = 'Tesseract CAD Tools is free software under the GNU General Public License v3.0.\nIt reads DWG files with GNU LibreDWG (GPL), compiled to WebAssembly.\nSource code and licences: https://github.com/Surya-Vallala/tesseract-cad\nQuestions: tools@tesseractstudio.co\nDWG is a trademark of Autodesk, Inc. This app is not affiliated with Autodesk.';
+async function licFile(name) { const r = await fetch('licenses/' + name, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.text(); }
+$('btnLic').addEventListener('click', async () => {
+  openSheet('licPanel'); const el = $('licText'); if (el.dataset.done) return; el.dataset.done = '1';
+  try { el.textContent = await licFile('NOTICES.txt'); } catch (e) { el.textContent = LIC_FALLBACK; $('btnGpl').hidden = true; }
+});
+$('btnGpl').addEventListener('click', async () => {
+  const el = $('licText'); try { el.textContent = await licFile('LICENSE-GPL-3.0.txt'); } catch (e) { el.textContent = LIC_FALLBACK; } $('btnGpl').hidden = true; $('licPanel').querySelector('.body').scrollTop = 0;
+});
 renderVersionRow(); takeNativeFiles();
 // Load the drawing-text and number fonts up front (they are bundled), then redraw with them
 try { Promise.all(["400 16px 'IBM Plex Sans'", "400 16px 'IBM Plex Mono'", "500 16px 'IBM Plex Mono'"].map(f => document.fonts.load(f))).then(() => { if (state.drawing) { lastFull = null; requestFull(); } }); } catch (e) { }

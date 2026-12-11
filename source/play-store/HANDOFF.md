@@ -58,6 +58,9 @@ Test files prepared (kept outside the repo, not committed): `synthetic-room.dxf`
 
 Could not test: everything in the paragraph above, plus real-phone behaviour, tablets, Android versions other than 14, back-button behaviour, share targets, and Play's own install flow (internal testing).
 
+## Licensing update (second pass, 16:00 IST)
+Added an in-app "Licences and source code" screen, shipped LibreDWG's COPYING/AUTHORS in the bundle, confirmed "GPL v3 or later" from the LibreDWG 0.13.3 headers, and wrote `source/legal/WASM-PROVENANCE.md`. Still open: the exact source of the `_dirty` wasm, and the legal review. See the status table at the end of `LICENSING-REVIEW.md`. New bundle sha256 `069f555dad95494429892f213fa09fbe7e1909b4ace8cd6ccd056d5d9fa6b966` (supersedes the one above).
+
 ## Licensing: needs your attention (details in `LICENSING-REVIEW.md`)
 
 1. The app is GPL-3.0 and ships LibreDWG. The bundle includes the licence text and notices, and the listing's last paragraph carries the source URL (GPLv3 §6(d)). The app has **no in-app link** to licences yet; I recommend adding an About row.

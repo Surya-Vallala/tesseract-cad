@@ -54,6 +54,7 @@ if [ "$WHAT" = play ] || [ "$WHAT" = all ]; then
   P="$OUT/play/stage"
   # GPL-3.0 text and third-party notices travel inside the Play package (the sideload APK's assets are left as published)
   mkdir -p "$P/assets/www/licenses" && cp "$REPO/LICENSE" "$P/assets/www/licenses/LICENSE-GPL-3.0.txt" && cp "$SRC/legal/THIRD-PARTY-NOTICES.txt" "$P/assets/www/licenses/NOTICES.txt"
+  cp "$SRC/legal/libredwg-0.13.3/COPYING" "$P/assets/www/licenses/LibreDWG-COPYING.txt" && cp "$SRC/legal/libredwg-0.13.3/AUTHORS" "$P/assets/www/licenses/LibreDWG-AUTHORS.txt"
   rm -f "$P/android/src/co/tesseractstudio/cad/Updater.java" "$P/android/src/co/tesseractstudio/cad/UpdateBridge.java"
   cp "$SRC/android/play/src/co/tesseractstudio/cad/Flavor.java" "$P/android/src/co/tesseractstudio/cad/Flavor.java"
   # Play manifest: everything between @SIDELOAD-BEGIN and @SIDELOAD-END (INTERNET, REQUEST_INSTALL_PACKAGES) is removed
