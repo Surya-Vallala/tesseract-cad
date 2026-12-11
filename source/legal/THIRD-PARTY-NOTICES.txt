@@ -1,0 +1,32 @@
+Tesseract CAD Tools: licence notices
+=====================================
+
+Tesseract CAD Tools is free software, distributed under the GNU General Public License, version 3 (GPL-3.0).
+The full licence text is in LICENSE-GPL-3.0.txt next to this file.
+
+WHY GPL-3.0
+-----------
+The app reads DWG files with LibreDWG, which is licensed under the GNU GPL (upstream: version 3 or later), compiled to
+WebAssembly. Because the app includes it, the whole app is distributed under the GPL-3.0.
+
+COMPONENTS
+----------
+1. GNU LibreDWG (libredwg), the DWG reading engine. Build string inside the bundled engine: "LibreDWG 0.13.3.7825.246_0c9ab_dirty".
+   Licence: GNU GPL. Upstream source: https://git.savannah.gnu.org/cgit/libredwg.git
+   Project page: https://www.gnu.org/software/libredwg/
+
+2. @mlightcad/libredwg-web 0.7.15, the WebAssembly build and JavaScript wrapper of LibreDWG
+   (files libredwg-web.wasm and, bundled into it, cad-worker.js). Licence: GPL-3.0.
+   Source: https://github.com/mlightcad/libredwg-web (npm: @mlightcad/libredwg-web 0.7.15)
+   Changes made by Tesseract Studio: the WebAssembly initial memory is raised to 256 MB (source/patchmem.mjs).
+
+3. Jost font (OFL 1.1) and IBM Plex Sans / IBM Plex Mono fonts (OFL 1.1), in the fonts folder, each with its licence
+   (LICENSE-Jost.txt, LICENSE-IBM-Plex.txt).
+
+CORRESPONDING SOURCE
+--------------------
+The complete source code of Tesseract CAD Tools (the app, the Android shell, the build scripts and the worker that wraps
+the DWG engine) is published at https://github.com/Surya-Vallala/tesseract-cad (folder "source"), together with the
+GPL-3.0 licence. Questions about the source or the licence: tools@tesseractstudio.co
+
+No warranty. See the GPL-3.0 text for the terms.

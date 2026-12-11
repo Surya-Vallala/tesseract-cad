@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tesseract CAD: a WebView shell that runs the app from files bundled inside the APK (works offline). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="co.tesseractstudio.cad">
+    <!-- @SIDELOAD-BEGIN (permissions for the update check and installer; the Google Play build is generated without them) -->
     <!-- Only used when you tap Check for updates (the app asks first). Android grants it at install without a prompt. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Lets the app hand a downloaded update to Android's installer; Android asks you once ("Allow from this source"). -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- @SIDELOAD-END -->
 
     <application
         android:label="Tesseract CAD"

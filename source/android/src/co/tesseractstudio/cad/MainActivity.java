@@ -1,13 +1,10 @@
 package co.tesseractstudio.cad;
 
 import android.app.Activity;
-import android.app.PendingIntent;
 import android.content.ClipData;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageInstaller;
 import android.database.Cursor;
 import android.graphics.Color;
 import android.net.Uri;
@@ -15,9 +12,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.SystemClock;
 import android.provider.OpenableColumns;
-import android.provider.Settings;
 import android.util.Base64;
 import android.util.Log;
 import android.view.View;
@@ -44,11 +39,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InterruptedIOException;
 import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -59,17 +50,17 @@ import java.util.Map;
  *
  * The app itself is the same web app as the website, bundled inside the APK under assets/www and served to a
  * WebView from https://appassets.androidplatform.net/ (a private address that never touches the network).
- * Nothing goes online unless you tap "Check for updates" in the app and agree.
+ * Nothing goes online. (The sideload build, not the Google Play build, can also check for and install its own updates:
+ * see Flavor, Updater and UpdateBridge.)
  *
  * This class adds what a browser normally provides: picking files, "Open with" and "Share to" from other apps,
- * saving and sharing exported files, the back button, and installing a downloaded update.
+ * saving and sharing exported files and the back button.
  * The page talks to it through window.TCNative (see Bridge) and gets answers through window.tcNativeCb(id, state, msg).
  */
 public class MainActivity extends Activity {
     static final String TAG = "TesseractCAD";
     static final String HOST = "appassets.androidplatform.net";
     static final String BASE = "https://" + HOST + "/";
-    static final String ACTION_INSTALL_STATUS = "co.tesseractstudio.cad.INSTALL_STATUS";
     static final int REQ_OPEN = 11, REQ_SAVE = 12;
 
     WebView web;
@@ -79,7 +70,6 @@ public class MainActivity extends Activity {
     final List<String[]> incoming = new ArrayList<>(); // {name, url} of files handed to the app, waiting for the page
     int sharedSeq = 0;
     String saveId; byte[] saveBytes;
-    String updateId; File updateApk; volatile boolean updateCancelled; boolean waitingForInstallPermission;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -151,7 +141,7 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        web.addJavascriptInterface(new Bridge(), "TCNative");
+        web.addJavascriptInterface(Flavor.bridge(this), "TCNative");
 
         if (Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::onBack);
@@ -181,7 +171,11 @@ public class MainActivity extends Activity {
     }
 
     WebResourceResponse serve(Uri u) {
-        if (!HOST.equals(u.getHost())) return null; // anything else (only the update check) goes to the network
+        if (!HOST.equals(u.getHost())) {
+            // Anything that is not the app's own bundled files. The sideload build lets it go to the network (only its update
+            // check does); the Play build has no network permission and answers with an empty 403 so nothing is even attempted.
+            return Flavor.NETWORK ? null : new WebResourceResponse("text/plain", "utf-8", 403, "Forbidden", new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
+        }
         String path = u.getPath();
         if (path == null || path.isEmpty() || path.equals("/")) path = "/index.html";
         Map<String, String> h = new HashMap<>();
@@ -244,19 +238,6 @@ public class MainActivity extends Activity {
             return a.toString();
         }
 
-        @JavascriptInterface
-        public String appInfo() {
-            JSONObject o = new JSONObject();
-            try {
-                PackageInfo p = getPackageManager().getPackageInfo(getPackageName(), 0);
-                o.put("versionName", p.versionName);
-                o.put("versionCode", Build.VERSION.SDK_INT >= 28 ? p.getLongVersionCode() : p.versionCode);
-                o.put("android", Build.VERSION.SDK_INT);
-                o.put("debug", (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0);
-            } catch (Exception ignored) { }
-            return o.toString();
-        }
-
         /** Save a file with Android's own "save as" picker. */
         @JavascriptInterface
         public void saveFile(String id, String name, String type, String b64) {
@@ -299,17 +280,6 @@ public class MainActivity extends Activity {
         /** Colour of the status and navigation bar areas, so they match the app's theme. */
         @JavascriptInterface
         public void setBars(String color, boolean light) { ui.post(() -> applyBars(color, light)); }
-
-        /** Download an update and hand it to Android's installer. */
-        @JavascriptInterface
-        public void installUpdate(String id, String url, String sha256, String size) {
-            long n = 0;
-            try { n = Long.parseLong(size); } catch (Exception ignored) { }
-            startUpdate(id, url, sha256, n);
-        }
-
-        @JavascriptInterface
-        public void cancelUpdate(String id) { updateCancelled = true; }
     }
 
     // ---------- results from pickers ----------
@@ -351,7 +321,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onNewIntent(Intent it) {
         super.onNewIntent(it);
-        if (it != null && ACTION_INSTALL_STATUS.equals(it.getAction())) { onInstallStatus(it); return; }
+        if (Flavor.onNewIntent(this, it)) return; // the sideload build's installer callback
         handleIntent(it);
     }
 
@@ -399,125 +369,11 @@ public class MainActivity extends Activity {
         }
     }
 
-    // ---------- updates ----------
-    void startUpdate(final String id, final String url, final String sha256, final long size) {
-        updateId = id;
-        updateCancelled = false;
-        new Thread(() -> {
-            File dir = new File(getCacheDir(), "update");
-            dir.mkdirs();
-            File f = new File(dir, "update.apk");
-            f.delete();
-            try {
-                if (!url.startsWith("https://")) throw new IOException("updates must come over https");
-                HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
-                c.setConnectTimeout(20000);
-                c.setReadTimeout(30000);
-                c.setInstanceFollowRedirects(true);
-                int code = c.getResponseCode();
-                if (code != 200) throw new IOException("the server answered " + code);
-                long total = c.getContentLengthLong();
-                if (total <= 0) total = size;
-                MessageDigest md = MessageDigest.getInstance("SHA-256");
-                long done = 0, last = 0;
-                try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(f)) {
-                    byte[] buf = new byte[65536];
-                    int k;
-                    while ((k = in.read(buf)) > 0) {
-                        if (updateCancelled) throw new InterruptedIOException("cancelled");
-                        out.write(buf, 0, k);
-                        md.update(buf, 0, k);
-                        done += k;
-                        long now = SystemClock.uptimeMillis();
-                        if (now - last > 150) { last = now; cb(id, "progress", done + "/" + total); }
-                    }
-                }
-                cb(id, "progress", done + "/" + total);
-                StringBuilder hex = new StringBuilder();
-                for (byte x : md.digest()) hex.append(String.format("%02x", x));
-                if (sha256 != null && !sha256.isEmpty() && !sha256.equalsIgnoreCase(hex.toString())) throw new IOException("the download was damaged (checksum mismatch)");
-                PackageInfo pi = getPackageManager().getPackageArchiveInfo(f.getPath(), 0);
-                if (pi == null || !getPackageName().equals(pi.packageName)) throw new IOException("the download is not a Tesseract CAD update");
-                ui.post(() -> installOrAsk(id, f));
-            } catch (InterruptedIOException e) {
-                f.delete();
-                cb(id, "cancel", "");
-            } catch (Exception e) {
-                f.delete();
-                cb(id, "error", e.getMessage() == null ? e.toString() : e.getMessage());
-            }
-        }).start();
-    }
-
-    void installOrAsk(String id, File f) {
-        if (!getPackageManager().canRequestPackageInstalls()) {
-            // Android asks once: "Allow from this source" for Tesseract CAD. We carry on in onResume.
-            updateApk = f;
-            waitingForInstallPermission = true;
-            cb(id, "need-permission", "");
-            try { startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); }
-            catch (Exception e) { waitingForInstallPermission = false; cb(id, "error", "Android's settings page could not be opened"); }
-            return;
-        }
-        commitInstall(id, f);
-    }
-
-    void commitInstall(final String id, final File f) {
-        new Thread(() -> {
-            try {
-                PackageInstaller pi = getPackageManager().getPackageInstaller();
-                PackageInstaller.SessionParams p = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
-                p.setAppPackageName(getPackageName());
-                p.setSize(f.length());
-                int sid = pi.createSession(p);
-                try (PackageInstaller.Session s = pi.openSession(sid)) {
-                    try (OutputStream out = s.openWrite("base.apk", 0, f.length()); InputStream in = new FileInputStream(f)) {
-                        byte[] buf = new byte[65536];
-                        int k;
-                        while ((k = in.read(buf)) > 0) out.write(buf, 0, k);
-                        s.fsync(out);
-                    }
-                    Intent st = new Intent(this, MainActivity.class).setAction(ACTION_INSTALL_STATUS).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                    int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
-                    PendingIntent pend = PendingIntent.getActivity(this, sid, st, flags);
-                    s.commit(pend.getIntentSender());
-                }
-                cb(id, "installing", "");
-            } catch (Exception e) {
-                cb(id, "error", "Android's installer refused the update: " + e.getMessage());
-            }
-        }).start();
-    }
-
-    @SuppressWarnings("deprecation")
-    void onInstallStatus(Intent it) {
-        int st = it.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
-        if (st == PackageInstaller.STATUS_PENDING_USER_ACTION) {
-            Object o = it.getParcelableExtra(Intent.EXTRA_INTENT);
-            if (o instanceof Intent) {
-                try { startActivity((Intent) o); } catch (Exception e) { cb(updateId, "error", "the installer could not be opened"); }
-            }
-        } else if (st == PackageInstaller.STATUS_SUCCESS) {
-            cb(updateId, "ok", "");
-        } else if (st == PackageInstaller.STATUS_FAILURE_ABORTED) {
-            cb(updateId, "cancel", "");
-        } else {
-            String m = it.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
-            cb(updateId, "error", m == null ? "the installer stopped (code " + st + ")" : m);
-        }
-    }
-
     @Override
     protected void onResume() {
         super.onResume();
         web.onResume();
-        if (waitingForInstallPermission) {
-            waitingForInstallPermission = false;
-            File f = updateApk;
-            updateApk = null;
-            if (f != null && getPackageManager().canRequestPackageInstalls()) commitInstall(updateId, f);
-            else if (f != null) cb(updateId, "error", "Installing updates wasn't allowed. Turn on \"Allow from this source\" for Tesseract CAD and try again.");
-        }
+        Flavor.onResume(this);
     }
 
     @Override

@@ -1111,7 +1111,9 @@ async function takeNativeFiles() {
 window.tcNativeIncoming = () => { takeNativeFiles(); };
 // Android back button: close what's on top here first; false = let the page history (or Android) handle it
 window.tcNativeBack = () => {
+  // @SIDELOAD-BEGIN
   if (!$('updSheet').hidden) { if (!updBusy) updClose(); return true; }
+  // @SIDELOAD-END
   if (!$('curPop').hidden) { closeCurPop(); return true; }
   if (!$('toolPop').hidden) { closePop(); return true; }
   // In a drawing the app answers Back itself (panels, then tools, then the drawing → home), the same as the page's
@@ -1122,6 +1124,13 @@ window.tcNativeBack = () => {
   return false; // home with nothing open: Android puts the app in the background
 };
 
+// ===================== Version =====================
+// The home screen shows the version. (The Play build has no update check or downloader: Google Play delivers updates.)
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDay = (iso) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(iso || ''); return m ? (+m[3]) + ' ' + MONTHS[+m[2] - 1] + ' ' + m[1] : (iso || ''); };
+function renderVersionRow() { $('verName').textContent = 'Version ' + APP.name; $('verSub').textContent = fmtDay(APP.date) + (NATIVE ? ' · works offline' : ' · web version'); }
+
+// @SIDELOAD-BEGIN
 // ===================== Version and Check for updates =====================
 // The app never goes online by itself. "Check for updates" asks first (unless told not to ask again), then reads
 // a small version file. The APK downloads the new APK and hands it to Android's installer; the web version reloads.
@@ -1129,8 +1138,6 @@ const UPDATE_HOST = 'surya-vallala.github.io';
 const UPDATE_INFO_URL = 'https://' + UPDATE_HOST + '/tesseract-cad/android/version.json';
 // Debuggable test builds (the emulator test on GitHub) may point at a test update channel; release builds never do.
 function updateInfoUrl() { try { if (NATIVE && JSON.parse(NATIVE.appInfo()).debug && localStorage.getItem('tct-upd-url')) return localStorage.getItem('tct-upd-url'); } catch (e) { } return UPDATE_INFO_URL; }
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const fmtDay = (iso) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(iso || ''); return m ? (+m[3]) + ' ' + MONTHS[+m[2] - 1] + ' ' + m[1] : (iso || ''); };
 const UPD_IC = {
   globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
   dl: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
@@ -1139,7 +1146,6 @@ const UPD_IC = {
   refresh: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>'
 };
 let updBusy = false;
-function renderVersionRow() { $('verName').textContent = 'Version ' + APP.name; $('verSub').textContent = fmtDay(APP.date) + (NATIVE ? ' · works offline' : ' · web version'); }
 function updOpen(html) { $('updSheet').innerHTML = '<div class="grab"></div>' + html; $('updSheet').hidden = false; $('updScrim').hidden = false; }
 function updClose() { $('updSheet').hidden = true; $('updScrim').hidden = true; updBusy = false; }
 $('updScrim').addEventListener('click', () => { if (!updBusy) updClose(); });
@@ -1189,6 +1195,7 @@ async function webUpdate() {
   try { for (const k of await caches.keys()) if (k.startsWith('tct-')) await caches.delete(k); } catch (e) { }
   location.reload();
 }
+// @SIDELOAD-END
 
 // ===================== Start-up (runs once every part has loaded) =====================
 renderRecent(); resizeCanvas();
