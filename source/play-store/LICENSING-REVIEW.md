@@ -5,7 +5,7 @@ This is an engineering check, not legal advice. Items marked **REVIEW** need a p
 
 ## What the app contains
 
-* **LibreDWG** (GNU, GPL), compiled to WebAssembly: `libredwg-web.wasm`. Version string inside the file: `LibreDWG 0.13.3.7825.246_0c9ab_dirty`.
+* **LibreDWG** (GNU, GPL), compiled to WebAssembly: `libredwg-web.wasm`. Version string inside the file: `LibreDWG 0.14-beta+libredwg-web-v0.7.15` (rebuilt 2026-12-11 from the published tag v0.7.15 with a clean tree; the earlier npm build said `0.13.3.7825.246_0c9ab_dirty`, whose source was not published; see legal/WASM-PROVENANCE.md).
 * **@mlightcad/libredwg-web 0.7.15** (GPL-3.0 per its `package.json` and the lock file): the JavaScript wrapper, bundled into `cad-worker.js`.
 * The app itself, published under GPL-3.0 (`LICENSE` in the repository root; the README explains why).
 * **Jost** and **IBM Plex** fonts (OFL 1.1), with their licence files in `fonts/`.
@@ -27,7 +27,7 @@ The sideload build was deliberately left as published; the same gap exists there
    app can serve at `/licenses/NOTICES.txt`, but nothing in the UI links to them. GPL expects notices to be reasonably visible.
    Suggested (not implemented, it changes the UI): an "About and licences" row on the home screen or menu that opens
    `licenses/NOTICES.txt`. **Decision needed.**
-2. **Corresponding Source for the exact binary.**
+2. **Corresponding Source for the exact binary.** **UPDATE 2026-12-12: resolved by a rebuild.** The shipped wasm is now built from the published tag `v0.7.15` of mlightcad/libredwg-web with a clean tree (commands, tool versions and checksums in `legal/WASM-PROVENANCE.md`). The text below describes the earlier npm build and is kept for history. Upstream request: https://github.com/mlightcad/libredwg-web/issues/60
    * The app's own source is public in this repository (`source/`), including the web source, the Java shell and the build scripts.
    * `libredwg-web.wasm` and `cad-worker.js` are committed *build outputs*. The wasm is the npm package's wasm with its initial memory
      patched (`source/patchmem.mjs`, `build-worker.sh`); the worker is built from `worker-src.js` + `dxf-parser.js` + the npm package.
