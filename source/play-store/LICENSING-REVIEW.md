@@ -52,6 +52,7 @@ The sideload build was deliberately left as published; the same gap exists there
    project is a legal question. **REVIEW.**
 7. **Trademarks.** DWG and AutoCAD are Autodesk marks. The listing draft uses "DWG" only to name the file format, has no
    "AutoCAD" in the title, and carries a non-affiliation line. **REVIEW** the wording and the title.
+   Research 2026-12-12 (not legal advice): Autodesk's trademark guidelines allow referential use ("for", "compatible with"), forbid putting its trademarks in a product name, and ask for a non-affiliation disclaimer ([Your business name] is not affiliated with Autodesk). So **use app-name Option 1 (`Tesseract CAD Tools`)**, not Option 2 with "DWG" in the name. The notice screen and the listing both carry the disclaimer. Other DWG viewers on Play do put "DWG" in titles (e.g. DrawingViewer CAD: DWG & DXF, BuildCAD: 2D CAD, DWG Viewer, DWG FastView), but that is not a safe precedent. Autodesk lists DWG as its trademark, while the USPTO refused to register it as a generic file-format name (2011, upheld 2013, per Wikipedia).
 8. **Fonts.** OFL texts are present for Jost and IBM Plex. The fonts are used unmodified; no action.
 9. **Other packages.** `package.json` build tools (esbuild, Playwright) are not shipped in the app.
 

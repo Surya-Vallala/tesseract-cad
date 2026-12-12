@@ -33,4 +33,9 @@ The complete source code of Tesseract CAD Tools (the app, the Android shell, the
 the DWG engine) is published at https://github.com/Surya-Vallala/tesseract-cad (folder "source"), together with the
 GPL-3.0 licence. Questions about the source or the licence: tools@tesseractstudio.co
 
+TRADEMARKS
+----------
+DWG and AutoCAD are trademarks of Autodesk, Inc. and/or its subsidiaries and/or affiliates. Tesseract CAD Tools uses
+"DWG" only to name the file format it reads. Tesseract Studio is not affiliated with or endorsed by Autodesk.
+
 No warranty. See the GPL-3.0 text for the terms.
