@@ -53,7 +53,7 @@ Drawings are read **on the phone itself**. Files are never uploaded anywhere.
 - One HTML page (`index.html`) with a Canvas 2D renderer; the layout gives the drawing almost the whole screen (full-screen button hides the rest)
 - `cad-worker.js` parses files in a background thread. It uses
   [LibreDWG](https://www.gnu.org/software/libredwg/) compiled to WebAssembly
-  (`libredwg-web.wasm`, from [@mlightcad/libredwg-web](https://github.com/mlightcad/libredwg-web) 0.7.15),
+  (`libredwg-web.wasm`, rebuilt from tag `v0.7.15` of [mlightcad/libredwg-web](https://github.com/mlightcad/libredwg-web); see [provenance](source/legal/WASM-PROVENANCE.md)),
   with the initial memory reduced to 256 MB for phones
 - `sw.js` adds offline caching
 
