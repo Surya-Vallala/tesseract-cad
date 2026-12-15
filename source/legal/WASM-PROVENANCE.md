@@ -12,5 +12,6 @@
 - Deviations from upstream scripts: `em++` instead of `emcc` for the link; `-s STACK_SIZE=5MB` added; HEAP* views added to EXPORTED_RUNTIME_METHODS.
 - Shipped file: the built wasm with its initial memory patched from 16384 to 4096 pages (256 MB) by `source/patchmem.mjs`. Worker built with `source/worker-src.js` via esbuild 0.24.2 (`--external:module --external:node:module`).
 - Unpatched build output: 10,838,101 bytes, sha256 `df4e31e257b96f69742e8ce9a...` (full hashes: SHA256SUMS in the build folder).
-- Replaces the previous engine, the npm package @mlightcad/libredwg-web 0.7.15 wasm (`LibreDWG 0.13.3.7825.246_0c9ab_dirty`), whose source commit is not published. Upstream request: https://github.com/mlightcad/libredwg-web/issues/60
+- Replaces the previous engine, the npm package @mlightcad/libredwg-web 0.7.15 wasm (`LibreDWG 0.13.3.7825.246_0c9ab_dirty`). Upstream request: https://github.com/mlightcad/libredwg-web/issues/60
+- Maintainer's answer on issue #60 (received December 2026, issue closed): tag `v0.7.15` (`18588818df66d4258b83fda19aa40fd892cdf49d`) is the intended source of the npm 0.7.15 release; commit `0c9ab` was lost in a history rewrite; the uncommitted differences behind `_dirty` were not kept (believed to be build noise, not provable); the Emscripten version of that build was not recorded. The maintainer agreed that a clean rebuild from `v0.7.15` is the right approach.
 - Verified against the previous engine: 141 LibreDWG sample DWGs and 3 real drawings give identical drawing models; app screenshots pixel-identical.
