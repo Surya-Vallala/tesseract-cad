@@ -471,7 +471,7 @@ function recycleWorker() { const w = worker; worker = null; engineReady = false;
 function getWorker() {
   if (!worker) {
     if (useBlob) { startBlobWorker(); return worker; }
-    try { worker = new Worker('cad-worker.js', { type: 'module' }); }
+    try { worker = new Worker('cad-worker.js?e=0715c', { type: 'module' }); }
     catch (e1) { worker = null; }
     if (!worker) { startBlobWorker(); return worker; }
     wireWorker();
@@ -494,7 +494,7 @@ function wireWorker() {
 let blobTried = false;
 async function startBlobWorker() {
   try {
-    const base = new URL('cad-worker.js', location.href).href;
+    const base = new URL('cad-worker.js?e=0715c', location.href).href;
     const txt = await (await fetch(base)).text();
     const src = txt.split('import.meta.url').join(JSON.stringify(base));
     worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })), { type: 'module' });

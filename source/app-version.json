@@ -1,8 +1,8 @@
 {
-  "name": "20.2",
-  "code": 2002,
-  "date": "2026-12-10",
+  "name": "20.3",
+  "code": 2003,
+  "date": "2026-12-26",
   "notes": [
-    "New TC logo: 3D app icon, 3D logo on the home screen, flat mark in the top bar"
+    "Fixed: large, detailed blocks (such as a whole floor plan) no longer turn into an empty box when zoomed out"
   ]
 }

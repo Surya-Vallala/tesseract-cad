@@ -121,7 +121,7 @@ function drawScene(S, V, onLight, clipWorld, ltK) { // ltK: linetype pattern fac
       if (g.wipes.length) { ctx.globalAlpha = 1; ctx.fillStyle = wipeCol; for (const w of g.wipes) if (layerOn(w.layer)) ctx.fill(w.path); }
       if (g.paths.length) {
         const dpx = g.diag * ins.scale * V.s;
-        if (!RENDER.pdf && g.segs > 150 && g.segs > dpx * 12) { // too dense to matter at this size: draw its outline only
+        if (!RENDER.pdf && dpx < 64 && g.segs > 150 && g.segs > dpx * 12) { // too dense to matter at this size: draw its outline only
           const k0 = g.paths[0]; ctx.strokeStyle = aciCss(k0.aci, onLight); ctx.globalAlpha = 0.7 * (k0.al == null ? 1 : k0.al); ctx.strokeRect(g.bbox[0], g.bbox[1], g.bbox[2] - g.bbox[0], g.bbox[3] - g.bbox[1]);
         } else for (const k of g.paths) { if (!k.n || !layerOn(k.layer)) continue; ctx.strokeStyle = aciCss(k.aci, onLight); ctx.globalAlpha = k.al == null ? 1 : k.al; ctx.lineWidth = lineW(k, ins.scale); const dd = dashFor(k, ins.scale); ctx.setLineDash(dd || []); ctx.stroke(k.path); }
         ctx.setLineDash([]);
