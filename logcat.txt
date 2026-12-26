@@ -1,0 +1,230 @@
+--------- beginning of system
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10098. pid: 2870
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10149. pid: 2771
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10134. pid: 2723
+I/ActivityManager(  523): Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10141; uidState: IMPB; uidBFSL: n/a; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService }; code:CURRENT_INPUT_METHOD; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+W/ActivityManager(  523): Foreground service started from background can not have location/camera/microphone access: service com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10128. pid: 2925
+I/ActivityManager(  523): com.google.android.packageinstaller is exempt from freezer
+I/ActivityManager(  523): Start proc 3172:com.google.android.packageinstaller/u0a95 for broadcast {com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver}
+I/ActivityManager(  523): Posting BOOT_COMPLETED user #0
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10095. pid: 3172
+I/ActivityManager(  523): Start proc 3237:com.android.traceur/u0a116 for broadcast {com.android.traceur/com.android.traceur.Receiver}
+W/ActivityManager(  523): Slow operation: 102ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  523): Slow operation: 103ms so far, now at startProcess: done updating pids map
+I/ActivityManager(  523): Start proc 3255:com.google.android.gms.unstable/u0a131 for service {com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10116. pid: 3237
+I/ActivityManager(  523): Start proc 3295:com.google.android.onetimeinitializer/u0a126 for broadcast {com.google.android.onetimeinitializer/com.google.android.onetimeinitializer.OneTimeInitializerReceiver}
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10140. pid: 2758
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10126. pid: 3295
+W/ActivityManager(  523): Slow operation: 91ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  523): Slow operation: 91ms so far, now at startProcess: building log message
+I/ActivityManager(  523): Start proc 3404:com.android.camera2/u0a145 for broadcast {com.android.camera2/com.android.camera.SetActivitiesCameraReceiver}
+W/ActivityManager(  523): Slow operation: 91ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  523): Slow operation: 92ms so far, now at startProcess: done updating pids map
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10131. pid: 3255
+W/ActivityManager(  523): Slow operation: 139ms so far, now at startProcess: returned from zygote!
+W/ActivityManager(  523): Slow operation: 175ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  523): Slow operation: 175ms so far, now at startProcess: building log message
+I/ActivityManager(  523): Start proc 3459:com.android.dynsystem/1000 for broadcast {com.android.dynsystem/com.android.dynsystem.BootCompletedReceiver}
+W/ActivityManager(  523): Slow operation: 175ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  523): Slow operation: 175ms so far, now at startProcess: done updating pids map
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10145. pid: 3404
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 1000. pid: 3459
+W/ActivityManager(  523): Slow operation: 110ms so far, now at startProcess: returned from zygote!
+W/ActivityManager(  523): Slow operation: 146ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  523): Slow operation: 146ms so far, now at startProcess: building log message
+I/ActivityManager(  523): Start proc 3523:com.android.dynsystem:dynsystem/1000 for service {com.android.dynsystem/com.android.dynsystem.DynamicSystemInstallationService}
+W/ActivityManager(  523): Slow operation: 146ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  523): Slow operation: 146ms so far, now at startProcess: done updating pids map
+I/ActivityManager(  523): Start proc 3542:com.android.intentresolver/u0a92 for broadcast {com.android.intentresolver/com.android.intentresolver.ChooserActivityReEnabler}
+E/ActivityManager(  523): Unable to freeze binder for 2758: -11
+I/ActivityManager(  523): Killing 2758:com.google.android.gm/u0a140 (adj 0): change com.google.android.gm
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gm/com.android.email.job.MigrateDaJob$MigrateDaJobService in 1000ms for connection
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gm/androidx.work.impl.background.systemjob.SystemJobService in 11000ms for connection
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gm/com.android.email.job.BootCompletedJob$BootCompletedJobService in 20999ms for connection
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gm/.job.GoogleMailWidgetAndShortcutSwitchJob$GoogleMailWidgetAndShortcutSwitchJobService in 30999ms for connection
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gm/com.android.email.job.UpgradeJob$UpgradeJobService in 40999ms for connection
+W/ActivityManager(  523): finishReceiver: no app for android.os.BinderProxy@78f101a
+I/ActivityManager(  523): Start proc 3570:com.android.nfc/1027 for broadcast {com.android.nfc/com.android.nfc.NfcBootCompletedReceiver}
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 1000. pid: 3523
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10092. pid: 3542
+I/ActivityManager(  523): Killing 3542:com.android.intentresolver/u0a92 (adj 0): change com.android.intentresolver
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 1027. pid: 3570
+I/ActivityManager(  523): Killing 3570:com.android.nfc/1027 (adj 0): change com.android.nfc
+W/ActivityManager(  523): finishReceiver: no app for android.os.BinderProxy@54ffe72
+W/ActivityManager(  523): finishReceiver: no app for android.os.BinderProxy@c242c3
+I/ActivityManager(  523): com.android.shell is exempt from freezer
+I/ActivityManager(  523): Start proc 3632:com.android.shell/2000 for broadcast {com.android.shell/com.android.shell.HeapDumpReceiver}
+I/ActivityManager(  523): reportOnUserCompletedEvent(0): stored=10, eligible=111
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 2000. pid: 3632
+I/ActivityManager(  523): Start proc 3685:com.google.android.configupdater/u0a129 for broadcast {com.google.android.configupdater/com.google.android.configupdater.MainReceiver}
+I/ActivityManager(  523): Start proc 3691:com.google.android.gm/u0a140 for service {com.google.android.gm/androidx.work.impl.background.systemjob.SystemJobService}
+W/ActivityManager(  523): Unable to start service Intent { act=com.google.android.gms.home.service.START pkg=com.google.android.gms } U=0: not found
+W/ActivityManager(  523): Unbind failed: could not find connection for android.os.BinderProxy@5380c46
+I/ActivityManager(  523): Start proc 3739:com.google.android.projection.gearhead:shared/u0a123 for broadcast {com.google.android.projection.gearhead/com.google.android.apps.auto.components.app.fzero.FzeroReceiver}
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10129. pid: 3685
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10123. pid: 3739
+I/ActivityManager(  523): Start proc 3798:com.google.android.rkpdapp/u0a190 for broadcast {com.google.android.rkpdapp/com.android.rkpdapp.BootReceiver}
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10190. pid: 3798
+I/ActivityManager(  523): Start proc 3868:com.google.android.settings.intelligence/u0a118 for broadcast {com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.battery.impl.usage.BootBroadcastReceiver}
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10140. pid: 3691
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10118. pid: 3868
+I/ActivityManager(  523): Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10120; uidState: BTOP; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<936e9d3 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+E/ActivityManager(  523): Unable to freeze binder for 3868: -11
+I/ActivityManager(  523): Killing 3868:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+W/ActivityManager(  523): ProcessRecord{18ea6fd 0:com.google.android.settings.intelligence/u0a118} is attached to a previous process 3868
+I/ActivityManager(  523): Start proc 3980:co.tesseractstudio.cad/u0a192 for next-top-activity {co.tesseractstudio.cad/co.tesseractstudio.cad.MainActivity}
+I/ActivityManager(  523): Start proc 3981:com.google.android.settings.intelligence/u0a118 for broadcast {com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.sliceindexing.impl.SliceForceIndexReceiver}
+W/ActivityManager(  523): Slow operation: 51ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+W/ActivityManager(  523): Slow operation: 107ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 3980
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10118. pid: 3981
+--------- beginning of main
+W/chromium( 3980): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+W/ActivityManager(  523): Slow operation: 368ms so far, now at startProcess: returned from zygote!
+W/ActivityManager(  523): Slow operation: 371ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  523): Slow operation: 371ms so far, now at startProcess: building log message
+I/ActivityManager(  523): Start proc 4110:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {co.tesseractstudio.cad/org.chromium.content.app.SandboxedProcessService0:0}
+W/ActivityManager(  523): Slow operation: 371ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  523): Slow operation: 372ms so far, now at startProcess: done updating pids map
+I/ActivityManager(  523): Start proc 4139:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 99000. pid: 4110
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10134. pid: 4139
+E/ActivityManager(  523): Sending non-protected broadcast com.android.settings.battery.action.PERIODIC_JOB_RECHECK from system 1054:com.android.settings/1000 pkg com.android.settings
+E/ActivityManager(  523): java.lang.Throwable
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:14306)
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.broadcastIntentLockedTraced(ActivityManagerService.java:15131)
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14370)
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15336)
+E/ActivityManager(  523): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2653)
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+E/ActivityManager(  523): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+E/ActivityManager(  523): 	at android.os.Binder.execTransact(Binder.java:1275)
+I/ActivityManager(  523): Finished processing BOOT_COMPLETED for u0
+I/ActivityManager(  523): Force stopping co.tesseractstudio.cad appid=10192 user=0: from pid 4330
+I/ActivityManager(  523): Killing 3980:co.tesseractstudio.cad/u0a192 (adj 0): stop co.tesseractstudio.cad due to from pid 4330
+I/ActivityManager(  523): Killing 4110:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+W/ActivityManager(  523): setHasOverlayUi called on unknown pid: 3980
+W/ActivityManager(  523): Slow operation: 55ms so far, now at startProcess: returned from zygote!
+W/ActivityManager(  523): Slow operation: 55ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  523): Slow operation: 55ms so far, now at startProcess: building log message
+I/ActivityManager(  523): Start proc 4373:co.tesseractstudio.cad/u0a192 for next-top-activity {co.tesseractstudio.cad/co.tesseractstudio.cad.MainActivity}
+W/ActivityManager(  523): Slow operation: 56ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  523): Slow operation: 56ms so far, now at startProcess: done updating pids map
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 4373
+W/chromium( 4373): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+W/ActivityManager(  523): Slow operation: 102ms so far, now at startProcess: returned from zygote!
+W/ActivityManager(  523): Slow operation: 103ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  523): Slow operation: 103ms so far, now at startProcess: building log message
+I/ActivityManager(  523): Start proc 4407:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {co.tesseractstudio.cad/org.chromium.content.app.SandboxedProcessService0:0}
+W/ActivityManager(  523): Slow operation: 103ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  523): Slow operation: 103ms so far, now at startProcess: done updating pids map
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 99001. pid: 4407
+I/ActivityManager(  523): Start proc 4641:com.google.android.googlequicksearchbox/u0a132 for broadcast {com.google.android.googlequicksearchbox/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver}
+W/ActivityManager(  523): Receiver with filter android.content.IntentFilter@9be0d20 already registered for pid 4641, callerPackage is com.google.android.googlequicksearchbox
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10132. pid: 4641
+W/ActivityManager(  523): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+W/ActivityManager(  523): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+I/ActivityManager(  523): Background started FGS: Allowed [callingPackage: com.google.android.googlequicksearchbox; callingUid: 10132; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.googlequicksearchbox/com.google.android.libraries.mdi.download.foreground.sting.ForegroundDownloadService (has extras) }; code:ACTIVITY_STARTER; tempAllowListReason:<936e9d3 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+W/ActivityManager(  523): Unable to start service Intent { act=com.google.android.play.core.splitinstall.BIND_SPLIT_INSTALL_SERVICE pkg=com.android.vending } U=0: not found
+I/ActivityManager(  523): Start proc 4794:com.google.android.webview/u0a134 for broadcast {com.google.android.webview/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver}
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10134. pid: 4794
+I/ActivityManager(  523): Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10141; uidState: IMPB; uidBFSL: n/a; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService }; code:CURRENT_INPUT_METHOD; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+W/ActivityManager(  523): Foreground service started from background can not have location/camera/microphone access: service com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService
+W/ActivityManager(  523): Unable to start service Intent { act=android.settings.hats.START_SERVICE pkg=com.google.android.settings.intelligence (has extras) } U=0: not found
+E/ActivityManager(  523): Unable to freeze binder for 3981: -11
+I/ActivityManager(  523): Killing 3981:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.PruneDatabaseJobService in 1000ms for connection
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService in 11000ms for connection
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.ComputeNewInferencesJobService in 21000ms for connection
+I/ActivityManager(  523): Start proc 4827:com.google.android.settings.intelligence/u0a118 for service {com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.routines.impl.PruneDatabaseJobService}
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10118. pid: 4827
+I/ActivityManager(  523): Start proc 4962:com.android.intentresolver/u0a92 for next-top-activity {com.android.intentresolver/com.android.intentresolver.ChooserActivity}
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10092. pid: 4962
+I/ActivityManager(  523): Process com.google.android.gms.persistent (pid 1411) has died: fg  BFGS
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.network.NetworkLocationService in 1000ms for connection
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService in 10996ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.deviceconnection.service.DeviceConnectionWatcherService in 20996ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentDirectBootAwareApiService in 30996ms for connection
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.thunderbird.EmergencyPersistentService in 40996ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService in 50996ms for connection
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.geotimezone.GeoTimeZoneService in 60996ms for connection
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentApiService in 70996ms for connection
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.location.persistent.LocationPersistentService in 80996ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService in 90995ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.lockbox.service.LockboxBrokerService in 100995ms for connection
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.auth.setup.devicesignals.LockScreenService in 110995ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.nearby.exposurenotification.service.ExposureMatchingService in 120994ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.location.geocode.GeocodeService in 130994ms for connection
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.common.stats.GmsCoreStatsService in 140994ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.fused.FusedLocationService in 150994ms for connection
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.nearby.messages.service.NearbyMessagesService in 160994ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.gcm.GcmService in 170994ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentIntentOperationService in 180994ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.auth.account.authenticator.GoogleAccountAuthenticatorService in 190994ms for connection
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService in 200994ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.nearby.sharing.ReceiveSurfaceService in 210994ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService in 220994ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.gcm.nts.SchedulerService in 230994ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.fido.fido2.pollux.CableAuthenticatorService in 240994ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentBoundBrokerService in 250994ms for connection
+I/ActivityManager(  523): Process com.google.android.gms (pid 1446) has died: fg  BFGS
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 260989ms for start-requested
+W/ActivityManager(  523): Scheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 270989ms for start-requested
+I/ActivityManager(  523): Start proc 5061:com.google.android.gms.persistent/u0a131 for service {com.google.android.gms/com.google.android.gms.chimera.PersistentBoundBrokerService}
+W/ActivityManager(  523): Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 968ms for other
+W/ActivityManager(  523): Rescheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 10968ms for other
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10131. pid: 5061
+I/ActivityManager(  523): Start proc 5130:com.google.android.gms/u0a131 for service {com.google.android.gms/com.google.android.gms.checkin.CheckinApiService}
+I/ActivityManager(  523): Flag disabled. Ignoring finishAttachApplication from uid: 10131. pid: 5130
+W/ActivityManager(  523): Unable to start service Intent { act=com.google.android.gms.home.service.START pkg=com.google.android.gms } U=0: not found
+W/ActivityManager(  523): Unbind failed: could not find connection for android.os.BinderProxy@413de6f
+W/ActivityManager(  523): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+I/ActivityManager(  523): Force stopping co.tesseractstudio.cad appid=10192 user=-1: installPackageLI
+I/ActivityManager(  523): Killing 4373:co.tesseractstudio.cad/u0a192 (adj 0): stop co.tesseractstudio.cad due to installPackageLI
+I/ActivityManager(  523): Killing 4962:com.android.intentresolver/u0a92 (adj 925): depends on provider co.tesseractstudio.cad/.ShareProvider in dying proc co.tesseractstudio.cad (adj -10000)
+W/ActivityManager(  523): Exception when unbinding service co.tesseractstudio.cad/org.chromium.content.app.SandboxedProcessService0:0
+W/ActivityManager(  523): android.os.DeadObjectException
+W/ActivityManager(  523): 	at android.os.BinderProxy.transactNative(Native Method)
+W/ActivityManager(  523): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+W/ActivityManager(  523): 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+W/ActivityManager(  523): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+W/ActivityManager(  523): 	at com.android.server.am.ActiveServices.killServicesLocked(ActiveServices.java:6432)
+W/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.cleanUpApplicationRecordLocked(ActivityManagerService.java:12989)
+W/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.handleAppDiedLocked(ActivityManagerService.java:3338)
+W/ActivityManager(  523): 	at com.android.server.am.ProcessList.removeProcessLocked(ProcessList.java:3056)
+W/ActivityManager(  523): 	at com.android.server.am.ProcessList.killPackageProcessesLSP(ProcessList.java:2991)
+W/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.forceStopPackageLocked(ActivityManagerService.java:4354)
+W/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService$MainHandler.handleMessage(ActivityManagerService.java:1872)
+W/ActivityManager(  523): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+W/ActivityManager(  523): 	at android.os.Looper.loopOnce(Looper.java:205)
+W/ActivityManager(  523): 	at android.os.Looper.loop(Looper.java:294)
+W/ActivityManager(  523): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+W/ActivityManager(  523): 	at com.android.server.ServiceThread.run(ServiceThread.java:46)
+I/ActivityManager(  523): Killing 4407:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i1 (adj 900): isolated not needed
+W/ActivityManager(  523): ProcessRecord{8dc2a27 0:co.tesseractstudio.cad/u0a192} is attached to a previous process 4373
+E/ActivityManager(  523): Failure starting process co.tesseractstudio.cad
+E/ActivityManager(  523): java.lang.SecurityException: Package co.tesseractstudio.cad is currently frozen!
+E/ActivityManager(  523): 	at com.android.server.pm.PackageManagerService.checkPackageStartable(PackageManagerService.java:4600)
+E/ActivityManager(  523): 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.checkPackageStartable(PackageManagerService.java:4681)
+E/ActivityManager(  523): 	at com.android.server.am.ProcessList.startProcessLocked(ProcessList.java:1758)
+E/ActivityManager(  523): 	at com.android.server.am.ProcessList.startProcessLocked(ProcessList.java:2483)
+E/ActivityManager(  523): 	at com.android.server.am.ProcessList.startProcessLocked(ProcessList.java:2628)
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService.startProcessLocked(ActivityManagerService.java:2923)
+E/ActivityManager(  523): 	at com.android.server.am.ActivityManagerService$LocalService.startProcess(ActivityManagerService.java:18364)
+E/ActivityManager(  523): 	at com.android.server.wm.ActivityTaskManagerService$$ExternalSyntheticLambda17.accept(R8$$SyntheticClass:0)
+E/ActivityManager(  523): 	at com.android.internal.util.function.pooled.PooledLambdaImpl.doInvoke(PooledLambdaImpl.java:363)
+E/ActivityManager(  523): 	at com.android.internal.util.function.pooled.PooledLambdaImpl.invoke(PooledLambdaImpl.java:204)
+E/ActivityManager(  523): 	at com.android.internal.util.function.pooled.OmniFunction.run(OmniFunction.java:87)
+E/ActivityManager(  523): 	at android.os.Handler.handleCallback(Handler.java:958)
+E/ActivityManager(  523): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/ActivityManager(  523): 	at android.os.Looper.loopOnce(Looper.java:205)
+E/ActivityManager(  523): 	at android.os.Looper.loop(Looper.java:294)
+E/ActivityManager(  523): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+E/ActivityManager(  523): 	at com.android.server.ServiceThread.run(ServiceThread.java:46)
+I/ActivityManager(  523): Force stopping co.tesseractstudio.cad appid=10192 user=0: start failure
+W/ActivityManager(  523): setHasOverlayUi called on unknown pid: 4962
+W/ActivityManager(  523): setHasOverlayUi called on unknown pid: 4373
+I/ActivityManager(  523): Exiting empty application process 0:co.tesseractstudio.cad/u0a192 (null)
+I/ActivityManager(  523): Force stopping co.tesseractstudio.cad appid=10192 user=0: pkg removed

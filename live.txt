@@ -1,0 +1,36 @@
+== headers version.json
+HTTP/2 200 
+content-type: application/json; charset=utf-8
+access-control-allow-origin: *
+cache-control: max-age=600
+== version.json
+{
+  "name": "20.3",
+  "code": 2003,
+  "date": "2026-12-26",
+  "notes": [
+    "Fixed: large, detailed blocks (such as a whole floor plan) no longer turn into an empty box when zoomed out"
+  ],
+  "web": {
+    "build": "202612260719"
+  },
+  "apk": {
+    "url": "https://surya-vallala.github.io/tesseract-cad/android/TesseractCAD-20.3.apk",
+    "size": 3113243,
+    "sha256": "de21cfd85580e77e5bda05043a171ae4d5372f1aaa69960f6f3c8cf3f5790ce3"
+  }
+}
+
+== apk  want: de21cfd85580e77e5bda05043a171ae4d5372f1aaa69960f6f3c8cf3f5790ce3 3113243
+== apk  got:  de21cfd85580e77e5bda05043a171ae4d5372f1aaa69960f6f3c8cf3f5790ce3 3113243
+APK MATCHES
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/36.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Signer #1 certificate DN: CN=Tesseract Studio, O=Tesseract Studio, L=Hyderabad, ST=Telangana, C=IN
+Signer #1 certificate SHA-256 digest: 7f18972b07b1936d4fd6eddb25975c252ea70dd870390b24e2c667637d96cbbb
+Signer #1 certificate SHA-1 digest: d2a520f8639cbc835d795e8dbcec3742453dea71
+== download page
+Download the app (APK)
