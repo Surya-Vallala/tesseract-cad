@@ -1,16 +1,16 @@
 {
-  "name": "20.2",
-  "code": 2002,
-  "date": "2026-12-10",
+  "name": "20.3",
+  "code": 2003,
+  "date": "2026-12-26",
   "notes": [
-    "New TC logo: 3D app icon, 3D logo on the home screen, flat mark in the top bar"
+    "Fixed: large, detailed blocks (such as a whole floor plan) no longer turn into an empty box when zoomed out"
   ],
   "web": {
     "build": "202612260719"
   },
   "apk": {
-    "url": "https://surya-vallala.github.io/tesseract-cad/android/TesseractCAD-20.2.apk",
-    "size": 2793955,
-    "sha256": "9c7cbbe0fa1fcd03b17997b49a8b006e1dad1493468bf1919ff3a9145a02d706"
+    "url": "https://surya-vallala.github.io/tesseract-cad/android/TesseractCAD-20.3.apk",
+    "size": 3113243,
+    "sha256": "de21cfd85580e77e5bda05043a171ae4d5372f1aaa69960f6f3c8cf3f5790ce3"
   }
 }

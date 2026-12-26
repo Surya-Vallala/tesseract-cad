@@ -4465,7 +4465,7 @@ try { Promise.all(["400 16px 'IBM Plex Sans'", "400 16px 'IBM Plex Mono'", "500 
   btn.textContent = 'Install as an app on this phone';
   var note = document.createElement('p'); note.style.fontSize = '12px'; note.hidden = true;
   card.insertBefore(btn, status); card.insertBefore(note, status);
-  var apk = 'TesseractCAD-20.2.apk';
+  var apk = 'TesseractCAD-20.3.apk';
   if (apk && /Android/i.test(navigator.userAgent)) { var a = document.createElement('a'); a.className = 'btn big'; a.href = 'android/' + apk; a.textContent = 'Get the Android app (works offline)'; a.style.textDecoration = 'none'; card.insertBefore(a, status); }
   window.TC_WEB_BUILD = '202612260719'; // web build stamp, compared by Check for updates
   var vs = document.getElementById('verSub'); if (vs && standalone) vs.textContent += ' · installed';
